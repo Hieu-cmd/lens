@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"syscall"
 
 	"github.com/Hieu-cmd/lens/internal/domain"
@@ -68,7 +69,7 @@ func (n *NotifySendAdapter) NotifyAsync(input domain.NotificationInput) error {
 		buf := make([]byte, 256)
 		bytesRead, _ := stdout.Read(buf)
 		if bytesRead > 0 {
-			actionID := string(buf[:bytesRead])
+			actionID := strings.TrimSpace(string(buf[:bytesRead]))
 			n.handleAction(actionID, input)
 		}
 	}()
