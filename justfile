@@ -27,3 +27,15 @@ install:
 # Build and run with args
 run *ARGS:
     go run ./cmd/lens {{ARGS}}
+
+# Watch for changes and rebuild
+watch:
+    watchexec -e go -- just build
+
+# Build with Nix
+nix-build:
+    nix build
+
+# Enter dev shell
+dev:
+    nix develop
