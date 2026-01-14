@@ -30,6 +30,7 @@ type S3Config struct {
 type S3Adapter struct {
 	client        *s3.Client
 	publicURLBase string
+	region        string // For auto-generating AWS S3 URLs
 }
 
 type customResolver struct {
@@ -46,8 +47,14 @@ func (r *customResolver) ResolveEndpoint(ctx context.Context, params s3.Endpoint
 
 // NewS3Adapter creates a new S3Adapter
 func NewS3Adapter(cfg S3Config) (*S3Adapter, error) {
+	region := cfg.Region
+	// For AWS S3 (no custom endpoint), region must be valid
+	if cfg.Endpoint == "" && (region == "" || region == "auto") {
+		region = "us-east-1" // Default to us-east-1 for AWS S3
+	}
+
 	awsCfg, err := config.LoadDefaultConfig(context.Background(),
-		config.WithRegion(cfg.Region),
+		config.WithRegion(region),
 		config.WithCredentialsProvider(
 			aws.CredentialsProviderFunc(func(ctx context.Context) (aws.Credentials, error) {
 				return aws.Credentials{
@@ -62,7 +69,14 @@ func NewS3Adapter(cfg S3Config) (*S3Adapter, error) {
 	}
 
 	client := s3.NewFromConfig(awsCfg, func(o *s3.Options) {
-		o.EndpointResolverV2 = &customResolver{endpoint: cfg.Endpoint}
+		if cfg.Endpoint != "" {
+			// Use custom endpoint resolver for S3-compatible storage (R2, MinIO, etc.)
+			o.EndpointResolverV2 = &customResolver{endpoint: cfg.Endpoint}
+		} else {
+			// For native AWS S3, explicitly set the base endpoint
+			baseEndpoint := fmt.Sprintf("https://s3.%s.amazonaws.com", region)
+			o.BaseEndpoint = aws.String(baseEndpoint)
+		}
 		if cfg.UsePathStyle {
 			o.UsePathStyle = true
 		}
@@ -71,6 +85,7 @@ func NewS3Adapter(cfg S3Config) (*S3Adapter, error) {
 	return &S3Adapter{
 		client:        client,
 		publicURLBase: cfg.PublicURLBase,
+		region:        region, // Use resolved region, not original config value
 	}, nil
 }
 
@@ -85,10 +100,13 @@ func (s *S3Adapter) Upload(ctx context.Context, bucket, key string, data []byte)
 		return nil, fmt.Errorf("%w: %v", domain.ErrUploadFailed, err)
 	}
 
-	// Construct public URL if base configured
+	// Construct public URL
 	var publicURL string
 	if s.publicURLBase != "" {
 		publicURL = strings.TrimSuffix(s.publicURLBase, "/") + "/" + key
+	} else if s.region != "" {
+		// Auto-generate AWS S3 public URL: https://<bucket>.s3.<region>.amazonaws.com/<key>
+		publicURL = fmt.Sprintf("https://%s.s3.%s.amazonaws.com/%s", bucket, s.region, key)
 	}
 
 	return &domain.UploadResult{
