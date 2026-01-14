@@ -7,14 +7,9 @@ import (
 	"os/exec"
 	"sync"
 	"syscall"
-)
 
-// Process represents a running process
-type Process interface {
-	Wait() error
-	Signal(sig os.Signal) error
-	Pid() int
-}
+	"github.com/Hieu-cmd/lens/internal/domain"
+)
 
 // SystemExecutor executes system commands
 type SystemExecutor struct{}
@@ -40,7 +35,7 @@ func (e *SystemExecutor) ExecuteWithStdin(name string, input []byte, args ...str
 }
 
 // StartProcess starts a process in background
-func (e *SystemExecutor) StartProcess(name string, args ...string) (Process, error) {
+func (e *SystemExecutor) StartProcess(name string, args ...string) (domain.Process, error) {
 	cmd := exec.Command(name, args...)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true, Pdeathsig: syscall.SIGTERM}
 	if err := cmd.Start(); err != nil {
