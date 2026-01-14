@@ -51,7 +51,7 @@ func init() {
 		cmd.Flags().BoolP("area", "a", false, "Select area interactively")
 		cmd.Flags().BoolP("audio", "A", false, "Include audio")
 		cmd.Flags().StringP("format", "f", "", "Video format (mp4, mkv, webm)")
-		cmd.Flags().StringP("codec", "c", "", "Video codec (h264, hevc, vp9)")
+		cmd.Flags().String("codec", "", "Video codec (h264, hevc, vp9)")
 		cmd.Flags().Bool("no-notify", false, "Disable notification")
 	}
 
