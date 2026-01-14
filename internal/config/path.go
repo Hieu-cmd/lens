@@ -34,27 +34,6 @@ func DefaultOutputDir() string {
 	return filepath.Join(ResolveXDGPicturesDir(), "Lens")
 }
 
-// DefaultVideosDir returns the default directory for recordings
-func DefaultVideosDir() string {
-	// Check XDG_VIDEOS_DIR first
-	if dir := os.Getenv("XDG_VIDEOS_DIR"); dir != "" {
-		return filepath.Join(expandHome(dir), "Lens")
-	}
-
-	// Try xdg-user-dir command
-	out, err := exec.Command("xdg-user-dir", "VIDEOS").Output()
-	if err == nil {
-		dir := strings.TrimSpace(string(out))
-		if dir != "" && dir != os.Getenv("HOME") {
-			return filepath.Join(dir, "Lens")
-		}
-	}
-
-	// Fallback to ~/Videos/Lens
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, "Videos", "Lens")
-}
-
 // ExpandPattern expands pattern tokens with timestamp values
 func ExpandPattern(pattern string, t time.Time) string {
 	replacer := strings.NewReplacer(

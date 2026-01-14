@@ -31,14 +31,6 @@ type AreaSelector interface {
 	SelectArea(ctx context.Context) (*Geometry, error)
 }
 
-// VideoRecorder manages screen recording
-type VideoRecorder interface {
-	StartRecording(ctx context.Context, opts RecordOptions) (*Recording, error)
-	StopRecording(recordingID string) error
-	IsRecording(recordingID string) bool
-	GetActiveRecording() (*Recording, error)
-}
-
 // ClipboardManager handles clipboard operations
 type ClipboardManager interface {
 	Copy(data []byte, mimeType string) error

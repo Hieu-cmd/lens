@@ -1,6 +1,13 @@
 # Lens CLI
 
-Lens is a CLI tool for capturing screenshots and screen recordings on Wayland compositors.
+Lens is a CLI tool for capturing screenshots on Wayland compositors.
+
+## Documentation
+
+- **[Project Overview & Requirements](docs/project-overview-pdr.md)** - Project purpose, features, technical requirements, and PDR
+- **[System Architecture](docs/system-architecture.md)** - Architecture layers, component interactions, and data flow
+- **[Codebase Summary](docs/codebase-summary.md)** - Directory structure, file organization, and key entry points
+- **[Code Standards](docs/code-standards.md)** - Architecture patterns, naming conventions, and best practices
 
 ## Features
 
@@ -11,13 +18,6 @@ Lens is a CLI tool for capturing screenshots and screen recordings on Wayland co
   - Copy image directly to clipboard with proper MIME types
   - Configurable output directory, filename pattern, and image format (e.g. png, jpeg)
 
-- **Screen recording**
-
-  - Start/stop/toggle recording from the CLI
-  - Optional audio capture
-  - Support for multiple video formats and codecs (e.g. mp4, mkv, webm; h264, hevc, vp9)
-  - Recording state persisted via a lock file so status survives process restarts
-
 - **S3-compatible storage integration**
 
   - Optional upload for screenshots (auto-upload configurable)
@@ -27,14 +27,14 @@ Lens is a CLI tool for capturing screenshots and screen recordings on Wayland co
 
 - **Desktop notifications**
 
-  - Notify when a screenshot is captured or a recording is saved
-  - Show file path, duration (for recordings), and open/open-folder actions
+  - Notify when a screenshot is captured
+  - Show file path and open/open-folder actions
   - Optional URL copy action when an upload URL is available
 
 - **Configuration system**
   - YAML config loaded from `~/.config/lens` or current directory
   - Environment variable support via `LENS_*` variables
-  - Centralized options for output paths, naming patterns, recording defaults, and storage
+  - Centralized options for output paths, naming patterns, and storage
 
 ## Commands and Flags
 
@@ -56,22 +56,6 @@ Lens is a CLI tool for capturing screenshots and screen recordings on Wayland co
       - `--no-upload`: disable upload (overrides `auto_upload` in config)
       - `-f, --format string`: image format (default `png`, supports e.g. `jpeg`)
       - `--notify`: show desktop notification (default `true`)
-      - `--no-notify`: disable notification
-
-- **Recording**
-
-  - `lens record` (alias: `rec`) – toggle: start if not recording, stop if recording
-  - `lens record start` – explicitly start recording
-  - `lens record stop` – explicitly stop recording
-  - `lens record status` – show current recording status
-    - **Flags for `record` and `record start`**
-      - `-a, --area`: select area interactively
-      - `-A, --audio`: include audio
-      - `-f, --format string`: video format (e.g. `mp4`, `mkv`, `webm`)
-      - `--codec string`: video codec (e.g. `h264`, `hevc`, `vp9`)
-      - `--no-notify`: disable notification
-    - **Flags for `record stop`**
-      - `-u, --upload`: upload recording to storage (currently not implemented; prints warning)
       - `--no-notify`: disable notification
 
 - **Version**

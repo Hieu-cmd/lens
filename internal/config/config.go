@@ -11,7 +11,6 @@ import (
 type Config struct {
 	Output       OutputConfig       `mapstructure:"output"`
 	Capture      CaptureConfig      `mapstructure:"capture"`
-	Recording    RecordingConfig    `mapstructure:"recording"`
 	Storage      StorageConfig      `mapstructure:"storage"`
 	Notification NotificationConfig `mapstructure:"notification"`
 }
@@ -26,15 +25,6 @@ type OutputConfig struct {
 // CaptureConfig configures screenshot capture
 type CaptureConfig struct {
 	Provider string `mapstructure:"provider"`
-}
-
-// RecordingConfig configures video recording
-type RecordingConfig struct {
-	Directory string `mapstructure:"directory"`
-	Provider  string `mapstructure:"provider"`
-	Format    string `mapstructure:"format"`
-	Codec     string `mapstructure:"codec"`
-	Audio     bool   `mapstructure:"audio"`
 }
 
 // StorageConfig configures S3-compatible storage
@@ -71,11 +61,6 @@ func Load() (*Config, error) {
 	viper.SetDefault("output.pattern", "%y-%mo/Lens_%y-%mo-%d_%h-%mi-%s")
 	viper.SetDefault("output.format", "png")
 	viper.SetDefault("capture.provider", "grim")
-	viper.SetDefault("recording.directory", DefaultVideosDir())
-	viper.SetDefault("recording.provider", "wf-recorder")
-	viper.SetDefault("recording.format", "mp4")
-	viper.SetDefault("recording.codec", "")
-	viper.SetDefault("recording.audio", false)
 	viper.SetDefault("storage.enabled", false)
 	viper.SetDefault("storage.region", "auto")
 	viper.SetDefault("notification.enabled", true)

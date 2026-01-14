@@ -12,8 +12,8 @@ var cfgFile string
 
 var rootCmd = &cobra.Command{
 	Use:   "lens",
-	Short: "Screenshot and recording tool for Wayland",
-	Long:  `Lens is a CLI tool for capturing screenshots and recordings on Wayland compositors.`,
+	Short: "Screenshot tool for Wayland",
+	Long:  `Lens is a CLI tool for capturing screenshots on Wayland compositors.`,
 }
 
 func Execute() error {
