@@ -15,10 +15,16 @@ var rootCmd = &cobra.Command{
 	Long:  "Lens is a CLI tool for capturing screenshots on Wayland compositors",
 }
 
+var configPath string
+
 func Execute() error {
 	return rootCmd.Execute()
 }
 
 func init() {
+	// Global flags
+	rootCmd.PersistentFlags().StringVarP(&configPath, "config", "c", "", "Config file path")
+
+	// Add commands
 	rootCmd.AddCommand(versionCmd)
 }
