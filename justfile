@@ -1,41 +1,34 @@
-# Lens CLI - Development Commands
+default: build
 
-# Build the lens binary
+# Build lens binary
 build:
     go build -o lens ./cmd/lens
 
+# Build with version info
+build-release version commit:
+    go build -ldflags "-s -w -X github.com/Hieu-cmd/lens/internal/adapter/cli.Version={{version}} -X github.com/Hieu-cmd/lens/internal/adapter/cli.Commit={{commit}}" -o lens ./cmd/lens
+
+# Run lens with args
+run *args:
+    go run ./cmd/lens {{args}}
+
 # Run tests
 test:
-    go test ./...
+    go test -v ./...
 
-# Run linter
+# Format code
+fmt:
+    go fmt ./...
+    goimports -w .
+
+# Lint code
 lint:
     golangci-lint run
-
-# Tidy dependencies
-tidy:
-    go mod tidy
 
 # Clean build artifacts
 clean:
     rm -f lens
 
-# Install to GOPATH/bin
-install:
-    go install ./cmd/lens
-
-# Build and run with args
-run *ARGS:
-    go run ./cmd/lens {{ARGS}}
-
-# Watch for changes and rebuild
-watch:
-    watchexec -e go -- just build
-
-# Build with Nix
-nix-build:
-    nix build
-
-# Enter dev shell
-dev:
-    nix develop
+# Tidy dependencies
+tidy:
+    go mod tidy

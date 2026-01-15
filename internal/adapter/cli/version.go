@@ -6,20 +6,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var (
-	// Version is set at build time
-	Version = "dev"
-	Commit  = "unknown"
-)
-
 var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Print version information",
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("lens %s (%s)\n", Version, Commit)
 	},
-}
-
-func init() {
-	rootCmd.AddCommand(versionCmd)
 }

@@ -1,5 +1,5 @@
 {
-  description = "Lens - Screenshot and recording CLI for Wayland";
+  description = "Lens - Screenshot CLI for Wayland";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -25,7 +25,7 @@
           ];
 
           meta = with pkgs.lib; {
-            description = "Screenshot and recording CLI for Wayland";
+            description = "Screenshot CLI for Wayland";
             homepage = "https://github.com/Hieu-cmd/lens";
             license = licenses.mit;
             platforms = platforms.linux;
@@ -56,7 +56,6 @@
             grim
             slurp
             satty
-            wf-recorder
             wl-clipboard
 
             # Build tools
