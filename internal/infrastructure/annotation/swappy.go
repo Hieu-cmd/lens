@@ -20,11 +20,16 @@ func NewSwappyAdapter(exec domain.CommandExecutor) *SwappyAdapter {
 // Annotate opens swappy for annotation
 // swappy -f <file> -o <output>
 // For simplicity, we output to the same file
+// Note: swappy requires early_exit=true in ~/.config/swappy/config to auto-close after save
 func (a *SwappyAdapter) Annotate(ctx context.Context, imagePath string) (string, error) {
-	// swappy saves to the same file by default when using -f
-	output, err := a.exec.Run(ctx, "swappy", "-f", imagePath, "-o", imagePath)
+	// Use Start() + Wait() instead of Run() to avoid capturing output from GUI app
+	// This allows swappy to run normally and exit when user closes it (or auto-closes if early_exit=true)
+	process, err := a.exec.Start(ctx, "swappy", "-f", imagePath, "-o", imagePath)
 	if err != nil {
-		return "", fmt.Errorf("swappy failed: %s", string(output))
+		return "", fmt.Errorf("swappy failed to start: %w", err)
+	}
+	if err := process.Wait(); err != nil {
+		return "", fmt.Errorf("swappy failed: %w", err)
 	}
 	return imagePath, nil
 }
